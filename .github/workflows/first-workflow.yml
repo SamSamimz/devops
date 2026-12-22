@@ -1,5 +1,4 @@
-
-name: My First GitHub Action
+name: Job Orchestration Demo
 
 on:
   push:
@@ -7,16 +6,27 @@ on:
       - main
 
 jobs:
-  first-job:
+  test:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Welcome
-        run: echo "Hello from GitHub Actions!"
+      - name: Run tests
+        run: |
+          echo "Running application tests..."
+          sleep 5
+          echo "Tests completed!"
 
-      - name: Check current directory
-        run: pwd
+  code-analysis:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Analyze code
+        run: |
+          echo "Analyzing source code..."
+          sleep 5
+          echo "Analysis completed!"
 
-      - name: Check Ubuntu version
-        run: cat /etc/os-release
-
+  build:
+    runs-on: ubuntu-latest
+    needs: [test, code-analysis]
+    steps:
+      - name: Build application
+        run: echo "Building application..."
